@@ -12,6 +12,7 @@ public class JwtValidationException {
     // Instead of returning a 500 response from API Gateway, we forward the UNAUTHORIZED status code to the client
     @ExceptionHandler(WebClientResponseException.Unauthorized.class)
     public Mono<Void> handleUnauthorizedException(ServerWebExchange exchange){
+        // Mono -> Coroutine / Awaitable[T] a single future result
         exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
         return exchange.getResponse().setComplete();
     }
