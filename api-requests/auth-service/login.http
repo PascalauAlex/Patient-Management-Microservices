@@ -1,6 +1,6 @@
 ### Loggin request to retrievve a token
-
-POST http://localhost:4005/login
+# Pass through API gateway to match the /auth filter
+POST http://localhost:4004/auth/login
 Content-Type: application/json
 
 {
