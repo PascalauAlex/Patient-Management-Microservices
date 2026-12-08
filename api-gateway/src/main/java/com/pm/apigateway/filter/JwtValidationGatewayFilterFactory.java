@@ -1,4 +1,4 @@
-package filter;
+package com.pm.apigateway.filter;
 
 
 import org.springframework.beans.factory.annotation.Value;
@@ -7,7 +7,9 @@ import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFac
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+
 import org.springframework.web.reactive.function.client.WebClient;
+
 
 @Component
 public class JwtValidationGatewayFilterFactory extends AbstractGatewayFilterFactory<Object> {
@@ -15,7 +17,7 @@ public class JwtValidationGatewayFilterFactory extends AbstractGatewayFilterFact
 
 
     public JwtValidationGatewayFilterFactory(WebClient.Builder webClientBuilder,
-                                             @Value("${auth.service.url") String authServiceUrl){ // Take as env var the authServiceUrl since it could change depending on environment
+                                             @Value("${auth.service.url}") String authServiceUrl){ // Take as env var the authServiceUrl since it could change depending on environment
         /*
             Docker Auth Service Url: auth-service:4005
             AWS Auth Service Url: ecs.32dsah832jsad1l etc.
