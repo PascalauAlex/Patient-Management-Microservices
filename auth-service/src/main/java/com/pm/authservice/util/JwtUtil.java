@@ -9,11 +9,12 @@ import java.security.Key;
 import java.util.Base64;
 import java.util.Date;
 
-@Component
+@Component // Custom Util class for autowire, making the class discoverable for DI
 public class JwtUtil {
     private final Key secretKey;
 
     public JwtUtil(@Value("${jwt.secret}") String secret){
+        // Convert the secret that we get into keyByes
         byte[] keyBytes = Base64.getDecoder()
                 .decode(secret.getBytes(StandardCharsets.UTF_8));
         this.secretKey = Keys.hmacShaKeyFor(keyBytes);
@@ -22,7 +23,7 @@ public class JwtUtil {
     public String generateToken(String email, String role){
         return Jwts.builder()
                 .subject(email)
-                .claim("role",role)
+                .claim("role",role) // Custom fields
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 10)) // 10 hours
                 .signWith(secretKey)
